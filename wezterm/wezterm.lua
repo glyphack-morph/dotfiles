@@ -16,6 +16,10 @@ config.key_tables = {
 }
 config.font = wezterm.font("Hack Nerd Font Mono", { weight = "Regular", stretch = "Normal", style = "Normal" })
 config.font_size = 18
+-- Lays out right to left text such as Persian in reading order. A line takes
+-- its direction from its first letter.
+config.bidi_enabled = true
+config.bidi_direction = "AutoLeftToRight"
 config.window_decorations = "RESIZE"
 
 local img_background = {

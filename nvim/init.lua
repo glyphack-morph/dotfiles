@@ -7,6 +7,8 @@ vim.g.maplocalleader = " "
 vim.o.relativenumber = true
 vim.o.number = true
 vim.o.ruler = false
+-- WezTerm lays out right to left text such as Persian, so Neovim leaves it alone.
+vim.o.termbidi = true
 
 vim.o.winborder = "single"
 vim.o.pumheight = 10
@@ -948,6 +950,8 @@ require("lazy").setup({
 				})
 			end
 
+			local ROOT_PATHS = { [""] = true, ["."] = true, ["./"] = true }
+
 			local fff_files = {
 				name = "FFF files",
 				mode = "mixed",
@@ -955,12 +959,15 @@ require("lazy").setup({
 				search = function(root, prompt, mode)
 					local result = require("fff").file_search(prompt, { mode = mode, max_results = 200 })
 					local items = {}
-					for i, entry in ipairs(result.items) do
-						items[i] = {
-							text = entry.relative_path,
-							path = vim.fs.joinpath(root, entry.relative_path),
-							is_dir = entry.type == "directory",
-						}
+					for _, entry in ipairs(result.items) do
+						-- The folder being searched is a result too, with an empty path.
+						if not ROOT_PATHS[entry.relative_path] then
+							table.insert(items, {
+								text = entry.relative_path,
+								path = vim.fs.joinpath(root, entry.relative_path),
+								is_dir = entry.type == "directory",
+							})
+						end
 					end
 					return items
 				end,
