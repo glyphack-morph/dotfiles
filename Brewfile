@@ -54,6 +54,8 @@ brew "stow"
 brew "whisper.cpp"
 # General-purpose lossless data-compression library
 brew "zlib"
+# Mac App Store command-line interface
+brew "mas"
 # Virtual Audio Driver
 cask "blackhole-16ch"
 # Virtual Audio Driver
@@ -72,6 +74,8 @@ cask "iina"
 cask "karabiner-elements"
 # Open-source keystroke visualiser
 cask "keycastr"
+# Screenshot and screen recording tool
+cask "macshot"
 # Tool to control external monitor brightness & volume
 cask "monitorcontrol"
 # Open-source software for live streaming and screen recording
@@ -88,3 +92,5 @@ cask "todoist-app"
 cask "wezterm@nightly"
 # Multiplayer code editor
 cask "zed"
+# Audio mixer, gives a volume control to speakers that have none
+mas "Ladiocast", id: 411213048
